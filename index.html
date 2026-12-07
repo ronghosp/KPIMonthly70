@@ -4,19 +4,28 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KPI รายเดือน รพ.ร้องกวาง</title>
+<meta name="theme-color" content="#1E7FD8">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/svg+xml" href="icon.svg?v=1.1.1">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=1.1.1">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=1.1.1">
+<link rel="preconnect" href="https://script.google.com">
+<link rel="preconnect" href="https://script.googleusercontent.com">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--blue:#1d4ed8;--blue2:#2563eb;--light:#eff6ff;--line:#e2e8f0;--text:#0f172a;--muted:#64748b;
---green:#16a34a;--amber:#d97706;--red:#dc2626;--gray:#94a3b8;--bg:#f8fafc;--side:250px}
+:root{--blue:#1E7FD8;--blue2:#145EA8;--light:#E6F1FC;--light2:#F2F8FE;--line:#E1E6ED;--text:#1E2A38;--muted:#667487;
+--green:#2F855A;--amber:#E0A030;--red:#D64545;--gray:#94A0B0;--bg:#F3F5F8;--side:240px;--shadow:0 1px 2px rgba(20,40,70,.06),0 2px 8px rgba(20,40,70,.05)}
 *{box-sizing:border-box}
 body{margin:0;font-family:'Sarabun',sans-serif;font-size:15px;color:var(--text);background:var(--bg)}
 button,input,select,textarea{font-family:inherit;font-size:15px}
 .hidden{display:none!important}
 /* login */
-#login{min-height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#1e3a8a,#2563eb)}
-.login-card{background:#fff;border-radius:16px;padding:32px;width:min(400px,92vw);box-shadow:0 20px 50px rgba(0,0,0,.25)}
-.login-card h1{margin:0 0 4px;font-size:22px;color:var(--blue)}
+#login{min-height:100vh;display:flex;align-items:center;justify-content:center;background:var(--bg)}
+.login-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:32px;width:min(400px,92vw);box-shadow:0 10px 30px rgba(20,40,70,.08)}
+.login-card h1{margin:0 0 4px;font-size:22px;color:var(--text)}
+.logo{width:40px;height:40px;border-radius:11px;background:#06170e url(icon.svg?v=1.1.1) center/cover no-repeat;flex:none;box-shadow:0 6px 18px rgba(34,197,94,.4)}
+.logo.big{width:64px;height:64px;border-radius:16px;margin-bottom:14px}
 .login-card p{margin:0 0 20px;color:var(--muted)}
 label{display:block;font-weight:600;margin:12px 0 6px}
 input,select,textarea{width:100%;padding:10px 12px;border:1px solid #cbd5e1;border-radius:8px;background:#fff}
@@ -30,17 +39,20 @@ input:focus,select:focus,textarea:focus{outline:2px solid #93c5fd;border-color:v
 .otp{font-size:26px;letter-spacing:8px;text-align:center}
 /* layout */
 #app{display:flex;min-height:100vh}
-aside{width:var(--side);background:#0f2a6b;color:#dbeafe;position:fixed;top:0;bottom:0;left:0;display:flex;flex-direction:column;z-index:30;transition:transform .2s}
-.brand{padding:20px 18px;border-bottom:1px solid rgba(255,255,255,.12)}
-.brand b{display:block;color:#fff;font-size:17px}.brand small{opacity:.75}
-.ver{display:inline-block;margin-top:6px;background:rgba(255,255,255,.15);padding:2px 8px;border-radius:99px;font-size:12px}
-nav a{display:flex;gap:10px;align-items:center;padding:12px 20px;color:#dbeafe;text-decoration:none;cursor:pointer;border-left:4px solid transparent}
-nav a:hover{background:rgba(255,255,255,.08)}
-nav a.active{background:rgba(255,255,255,.14);border-left-color:#60a5fa;color:#fff;font-weight:600}
-.side-foot{margin-top:auto;padding:16px 20px;font-size:13px;border-top:1px solid rgba(255,255,255,.12)}
-.side-foot a{color:#93c5fd;cursor:pointer}
+aside{width:var(--side);background:#fff;border-right:1px solid var(--line);color:#3A4757;position:fixed;top:0;bottom:0;left:0;display:flex;flex-direction:column;z-index:30;transition:transform .2s;padding:18px 14px}
+.brand{display:flex;gap:10px;align-items:center;padding:4px 8px 16px}
+.brand b{display:block;color:var(--text);font-size:16px;line-height:1.2}.brand small{color:var(--muted);font-size:12px}
+.ver{font-size:11px;background:#fff;border:1px solid var(--line);color:var(--muted);border-radius:20px;padding:1px 8px;font-weight:500}
+nav a{display:flex;gap:10px;align-items:center;padding:9px 12px;border-radius:9px;color:#3A4757;text-decoration:none;cursor:pointer;margin-bottom:2px}
+nav a:hover{background:var(--light2)}
+nav a.active{background:var(--light);color:var(--blue2);font-weight:600}
+.side-foot{margin-top:auto;padding:10px 12px;font-size:12.5px;background:var(--bg);border-radius:10px;line-height:1.7}
+.side-foot a{color:var(--blue2);cursor:pointer;text-decoration:underline}
+#sync{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px}
+#sync i{width:10px;height:10px;border:2px solid var(--light);border-top-color:var(--blue);border-radius:50%;animation:sp .8s linear infinite;display:inline-block}
+@keyframes sp{to{transform:rotate(360deg)}}
 main{flex:1;margin-left:var(--side);min-width:0}
-.topbar{display:flex;align-items:center;gap:12px;background:#fff;border-bottom:1px solid var(--line);padding:12px 24px;position:sticky;top:0;z-index:20}
+.topbar{display:flex;align-items:center;gap:12px;background:rgba(243,245,248,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:10px 22px;position:sticky;top:0;z-index:20}
 .topbar h2{margin:0;font-size:19px;flex:1}
 #burger{display:none;background:none;border:0;font-size:24px;cursor:pointer;color:var(--blue)}
 .content{padding:24px;max-width:1400px}
@@ -53,9 +65,9 @@ main{flex:1;margin-left:var(--side);min-width:0}
 }
 /* components */
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-bottom:18px}
-.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;box-shadow:var(--shadow)}
 .card .k{color:var(--muted);font-size:13px}.card .v{font-size:28px;font-weight:700;margin-top:4px}
-.panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:18px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:18px;box-shadow:var(--shadow)}
 .panel h3{margin:0 0 12px;font-size:17px}
 .row{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end}
 .row>div{min-width:160px}
@@ -70,7 +82,7 @@ th{background:var(--light);font-weight:600;font-size:14px;position:sticky;top:0}
 .p-ontime{background:#dcfce7;color:#166534}.p-late{background:#fef3c7;color:#92400e}.p-partial{background:#ffedd5;color:#9a3412}
 .p-missing{background:#fee2e2;color:#991b1b}.p-pending{background:#e0f2fe;color:#075985}.p-na,.p-future{background:#f1f5f9;color:#94a3b8}
 .muted{color:var(--muted)}.small{font-size:13px}
-.grp td{background:#f1f5f9;font-weight:700;color:var(--blue)}
+.grp td{background:#F3F7FC;font-weight:600;color:var(--blue2)}
 .inp-sm{width:110px;padding:6px 8px}
 .result{font-weight:700;color:var(--blue)}
 .deadline{font-size:15px}.deadline b{color:var(--blue)}
@@ -102,6 +114,7 @@ th{background:var(--light);font-weight:600;font-size:14px;position:sticky;top:0}
 <!-- LOGIN -->
 <section id="login">
   <div class="login-card">
+    <div class="logo big"></div>
     <h1>KPI รายเดือน</h1>
     <p>โรงพยาบาลร้องกวาง · เข้าสู่ระบบด้วย Gmail ที่ได้รับสิทธิ์</p>
     <div id="stepEmail">
@@ -123,22 +136,23 @@ th{background:var(--light);font-weight:600;font-size:14px;position:sticky;top:0}
 <!-- APP -->
 <div id="app" class="hidden">
   <aside id="side">
-    <div class="brand"><b>KPI รายเดือน</b><small>รพ.ร้องกวาง · ส่งภายในวันที่ <span class="ddTxt">3</span></small><br><span class="ver verTxt"></span></div>
+    <div class="brand"><div class="logo"></div><div><b>KPI</b><small>รพ.ร้องกวาง · ส่งภายในวันที่ <span class="ddTxt">3</span></small><br><span class="ver verTxt"></span></div></div>
     <nav id="nav"></nav>
     <div class="side-foot"><div id="meName"></div><div class="muted small" id="meRole" style="color:#93c5fd"></div><a id="btnLogout">ออกจากระบบ</a></div>
   </aside>
   <div class="overlay" id="overlay"></div>
   <main>
-    <div class="topbar"><button id="burger">☰</button><h2 id="pageTitle"></h2><span class="small muted verTxt"></span></div>
+    <div class="topbar"><button id="burger">☰</button><h2 id="pageTitle"></h2><span id="sync"></span><span class="ver verTxt"></span></div>
     <div class="content" id="view"></div>
   </main>
 </div>
 <div class="toast" id="toast"></div>
 
+<script src="config.js?v=1.1.2"></script>
 <script>
-/* ====== ตั้งค่า: ใส่ URL ของ GAS Web App (Deploy > Web app) ====== */
-const API_URL = 'https://script.google.com/macros/s/AKfycbxnSPZZLC2v_kQcUEFQxLYgrqxVFAuf7UJTW8ICM2m94wMW6s9_YIe0fNO66gfl2b3w4A/exec';
-const FRONT_VERSION = '1.0.0';
+/* URL ของ GAS Web App อยู่ในไฟล์ config.js */
+const API_URL = (window.KPI_CONFIG && window.KPI_CONFIG.API_URL) || 'PASTE_GAS_WEB_APP_URL_HERE';
+const FRONT_VERSION = '1.1.1';
 
 const TH_M = ['', 'ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
 const TH_FULL = ['', 'มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน', 'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม'];
@@ -162,6 +176,27 @@ async function api(action, data = {}) {
   return j;
 }
 function toast(t) { const el = $('toast'); el.textContent = t; el.classList.add('show'); setTimeout(() => el.classList.remove('show'), 2600); }
+/* ---------- cache ในเครื่อง: แสดงข้อมูลล่าสุดทันที แล้วอัปเดตเบื้องหลัง ---------- */
+const LS = {
+  k: key => 'kpi_c_' + (localStorage.getItem('kpi_email') || '') + '_' + key,
+  get(key) { try { return JSON.parse(localStorage.getItem(this.k(key))); } catch (e) { return null; } },
+  set(key, v) { try { localStorage.setItem(this.k(key), JSON.stringify({ t: Date.now(), v })); } catch (e) { } },
+  del(prefix) { Object.keys(localStorage).filter(k => k.startsWith(this.k(prefix))).forEach(k => localStorage.removeItem(k)); },
+  clear() { Object.keys(localStorage).filter(k => k.startsWith('kpi_c_')).forEach(k => localStorage.removeItem(k)); }
+};
+let syncN = 0;
+function sync(d) { syncN = Math.max(0, syncN + d); $('sync').innerHTML = syncN ? '<i></i> กำลังอัปเดต' : ''; }
+async function swr(key, fetcher, render, maxAge) {
+  const nav = S.nav, c = LS.get(key);
+  if (c) render(c.v, true);
+  if (c && maxAge && Date.now() - c.t < maxAge) return;
+  sync(1);
+  try {
+    const v = await fetcher(); LS.set(key, v);
+    if (nav === S.nav && (!c || JSON.stringify(c.v) !== JSON.stringify(v))) render(v, false);
+  } catch (e) { if (nav !== S.nav) return; if (!c) throw e; toast('อัปเดตไม่สำเร็จ ใช้ข้อมูลล่าสุดในเครื่อง'); }
+  finally { sync(-1); }
+}
 function busy(btn, on, txt) { if (!btn) return; btn.disabled = on; if (on) { btn.dataset.t = btn.textContent; btn.textContent = txt || 'กำลังทำงาน...'; } else if (btn.dataset.t) btn.textContent = btn.dataset.t; }
 
 /* ---------- LOGIN ---------- */
@@ -191,7 +226,7 @@ $('email').value = localStorage.getItem('kpi_email') || '';
 
 async function doLogout(silent) {
   if (!silent && S.token) { try { await api('logout'); } catch (e) { } }
-  S.token = ''; localStorage.removeItem('kpi_token');
+  S.token = ''; localStorage.removeItem('kpi_token'); LS.clear();
   $('app').classList.add('hidden'); $('login').classList.remove('hidden');
   $('stepOtp').classList.add('hidden'); $('stepEmail').classList.remove('hidden');
 }
@@ -207,9 +242,23 @@ const PAGES = [
 ];
 async function start() {
   $('login').classList.add('hidden'); $('app').classList.remove('hidden');
-  $('view').innerHTML = '<div class="loading">กำลังโหลด...</div>';
-  try { S.boot = await api('bootstrap'); }
-  catch (e) { $('view').innerHTML = '<div class="loading">' + esc(e.message) + '</div>'; return; }
+  const cached = LS.get('boot');
+  if (cached) { S.boot = cached.v; renderShell(); go(firstPage()); }
+  else $('view').innerHTML = '<div class="loading">กำลังโหลด...</div>';
+  sync(1);
+  try {
+    const r = await api(cached ? 'bootstrap' : 'init'); // ครั้งแรกดึงข้อมูลหน้าแรกมาพร้อมกันในรอบเดียว
+    if (r.compliance) { LS.set('comp_' + r.fy, { ok: true, fy: r.fy, months: fyMonths(r.fy), data: r.compliance }); delete r.compliance; }
+    const sig = b => b && JSON.stringify([b.user, b.kpis, b.reportMonth, b.deadlineDay, b.version]);
+    const changed = !cached || sig(cached.v) !== sig(r);
+    S.boot = r; LS.set('boot', r);
+    if (changed) { renderShell(); go(cached ? S.page : firstPage()); }
+    prefetch();
+  } catch (e) { if (!cached) $('view').innerHTML = '<div class="loading">' + esc(e.message) + '</div>'; }
+  finally { sync(-1); }
+}
+function firstPage() { return location.hash.slice(1) || (S.boot.user.role === 'exec' ? 'dash' : 'home'); }
+function renderShell() {
   const u = S.boot.user;
   $('meName').textContent = u.name || u.email;
   $('meRole').textContent = ROLE_TH[u.role] + (u.units.length ? ' · ' + u.units.join(', ') : '');
@@ -217,11 +266,16 @@ async function start() {
   document.querySelectorAll('.verTxt').forEach(e => e.textContent = 'v' + FRONT_VERSION + (S.boot.version !== FRONT_VERSION ? ' / API v' + S.boot.version : ''));
   $('nav').innerHTML = PAGES.filter(p => p.roles.includes(u.role)).map(p => `<a data-p="${p.id}">${p.icon} ${p.t}</a>`).join('');
   $('nav').querySelectorAll('a').forEach(a => a.onclick = () => go(a.dataset.p));
-  go(location.hash.slice(1) || (u.role === 'exec' ? 'dash' : 'home'));
+}
+/* โหลด Dashboard รอไว้เบื้องหลัง เปิดหน้าแล้วขึ้นทันที */
+function prefetch() {
+  const fy = S.boot.fy, c = LS.get('dash_' + fy);
+  if (c && Date.now() - c.t < 120000) return;
+  api('dashboard', { fy }).then(v => LS.set('dash_' + fy, v)).catch(() => { });
 }
 function go(p) {
   const u = S.boot.user; const page = PAGES.find(x => x.id === p && x.roles.includes(u.role)) || PAGES[0];
-  S.page = page.id; location.hash = page.id; $('pageTitle').textContent = page.t;
+  S.page = page.id; S.nav = (S.nav || 0) + 1; location.hash = page.id; $('pageTitle').textContent = page.t;
   $('nav').querySelectorAll('a').forEach(a => a.classList.toggle('active', a.dataset.p === page.id));
   closeSide();
   ({ home: pHome, submit: pSubmit, dash: pDash, comp: pComp, admin: pAdmin })[page.id]();
@@ -253,8 +307,13 @@ async function pHome() {
   <div class="panel"><div class="deadline ${over ? 'over' : ''}">รอบรายงานปัจจุบัน: <b>เดือน${ymFull(rm)}</b> · กำหนดส่ง <b>${dl.toLocaleDateString('th-TH', { day: 'numeric', month: 'long', year: 'numeric' })}</b>
   ${over ? ' · <b>เลยกำหนดแล้ว</b> (ยังส่งได้ แต่จะบันทึกว่าส่งช้า)' : ' · เหลืออีก <b>' + Math.max(daysLeft, 0) + ' วัน</b>'}</div></div>
   <div id="homeBody" class="loading">กำลังโหลด...</div>`;
-  try {
-    const c = await api('compliance', { fy: fyOf(rm) });
+  const fy = fyOf(rm);
+  try { await swr('comp_' + fy, () => api('compliance', { fy }), renderHome, 60000); } catch (e) { $('homeBody').textContent = e.message; }
+}
+function renderHome(c) {
+  const b = S.boot, rm = b.reportMonth;
+  if (!$('homeBody')) return;
+  {
     const mine = b.user.role === 'unit' ? c.data.filter(r => b.user.units.includes(r.unit)) : c.data;
     const cellOf = r => r.cells.find(x => x.m === rm) || {};
     const cnt = s => mine.filter(r => cellOf(r).s === s).length;
@@ -272,7 +331,7 @@ async function pHome() {
       <td class="num">${x.due ? x.got + ' / ' + x.due : '–'}</td><td class="small">${(x.missing || []).join(', ') || '–'}</td>
       <td class="no-print">${(b.user.role !== 'exec' && (myUnits().includes(r.unit)) && x.due) ? `<button class="btn sm" onclick="S.preUnit='${esc(r.unit)}';go('submit')">ส่งข้อมูล</button>` : ''}</td></tr>`; }).join('')}
     </table></div></div>`;
-  } catch (e) { $('homeBody').innerHTML = esc(e.message); }
+  }
 }
 
 /* ---------- ส่งข้อมูล ---------- */
@@ -295,8 +354,11 @@ async function loadSubmit() {
   const dl = deadlineOf(m), late = new Date() > dl;
   $('sDl').innerHTML = `กำหนดส่งข้อมูลเดือน${ymFull(m)}: ภายใน ${dl.toLocaleDateString('th-TH', { day: 'numeric', month: 'long', year: 'numeric' })} ` + (late ? '<b style="color:var(--red)">(เลยกำหนด — ส่งได้แต่บันทึกว่าส่งช้า)</b>' : '');
   $('sBody').className = 'loading'; $('sBody').textContent = 'กำลังโหลด...';
-  let entries = [];
-  try { entries = (await api('getEntries', { month: m })).entries; } catch (e) { $('sBody').textContent = e.message; return; }
+  S.dirty = false;
+  try { await swr('ent_' + m, () => api('getEntries', { month: m }), r => { if (!S.dirty && Number($('sMonth').value) === m && $('sUnit').value === unit) renderSubmit(m, unit, all, r.entries); }); }
+  catch (e) { $('sBody').textContent = e.message; }
+}
+function renderSubmit(m, unit, all, entries) {
   const ks = S.boot.kpis.filter(k => k.unit === unit && (all || isDue(k, m)));
   $('sBody').className = '';
   if (!ks.length) { $('sBody').innerHTML = '<div class="panel">ไม่มีตัวชี้วัดที่ต้องส่งในเดือนนี้ (ติ๊ก "แสดงตัวชี้วัดที่ไม่ครบรอบส่ง" เพื่อดูทั้งหมด)</div>'; return; }
@@ -316,7 +378,9 @@ async function loadSubmit() {
   </table></div><div style="margin-top:14px;text-align:right"><button class="btn" id="btnSave">บันทึกและส่งข้อมูล</button></div></div>`;
   const kmap = {}; ks.forEach(k => kmap[k.code] = k);
   $('sTbl').querySelectorAll('tr[data-code]').forEach(tr => {
+    tr.querySelectorAll('textarea').forEach(i => i.oninput = () => { S.dirty = true; });
     tr.querySelectorAll('input').forEach(i => i.oninput = () => {
+      S.dirty = true;
       const k = kmap[tr.dataset.code], g = f => { const el = tr.querySelector(`[data-f="${f}"]`); return el ? el.value : ''; };
       if (k.type !== 'text') tr.querySelector('[data-r]').textContent = fmt(calc(k, g('a'), g('b'), g('value')));
     });
@@ -329,7 +393,12 @@ async function loadSubmit() {
     const bad = rows.find(r => { const k = kmap[r.code]; return k.type === 'ratio' && (r.a !== '' || r.b !== '') && (r.a === '' || r.b === '' || Number(r.b) === 0); });
     if (bad) return toast('กรุณากรอก A และ B ให้ครบ (B ต้องไม่เป็น 0): ' + bad.code);
     busy($('btnSave'), true, 'กำลังบันทึก...');
-    try { const r = await api('saveEntries', { month: m, rows }); toast('บันทึกแล้ว ' + r.saved + ' รายการ' + (r.late ? ' (ส่งช้า)' : '')); loadSubmit(); }
+    try {
+      const r = await api('saveEntries', { month: m, rows });
+      toast('บันทึกแล้ว ' + r.saved + ' รายการ' + (r.late ? ' (ส่งช้า)' : ''));
+      LS.del('ent_' + m); LS.del('dash_'); LS.del('comp_');
+      loadSubmit();
+    }
     catch (e) { toast(e.message); } finally { busy($('btnSave'), false); }
   };
 }
@@ -353,7 +422,7 @@ async function pDash() {
   </div></div><div id="dBody" class="loading">กำลังโหลด...</div>`;
   $('dFy').onchange = () => { S.dashFy = Number($('dFy').value); pDash(); };
   $('dLv').onchange = $('dSt').onchange = renderDash;
-  try { S.dash = await api('dashboard', { fy }); renderDash(); } catch (e) { $('dBody').textContent = e.message; }
+  try { await swr('dash_' + fy, () => api('dashboard', { fy }), d => { S.dash = d; if ($('dBody')) renderDash(); }, 60000); } catch (e) { $('dBody').textContent = e.message; }
 }
 function renderDash() {
   const d = S.dash, lv = $('dLv').value, st = $('dSt').value;
@@ -391,15 +460,19 @@ async function pComp() {
   $('view').innerHTML = `<div class="panel no-print"><div class="row"><div><label>ปีงบประมาณ</label><select id="cFy">${fyOptions(fy)}</select></div>
   <div style="margin-left:auto"><button class="btn ghost" onclick="window.print()">🖨️ พิมพ์</button></div></div></div><div id="cBody" class="loading">กำลังโหลด...</div>`;
   $('cFy').onchange = () => { S.compFy = Number($('cFy').value); pComp(); };
-  try {
-    const c = await api('compliance', { fy });
+  try { await swr('comp_' + fy, () => api('compliance', { fy }), renderComp, 60000); } catch (e) { $('cBody').textContent = e.message; }
+}
+function renderComp(c) {
+  const fy = c.fy;
+  if (!$('cBody')) return;
+  {
     $('cBody').className = '';
     $('cBody').innerHTML = `<div class="print-head"><h2 style="margin:0">การส่งข้อมูลตัวชี้วัดรายเดือน ปีงบประมาณ ${fy}</h2></div>
     <div class="panel"><div class="legend small">${['ontime', 'late', 'partial', 'missing', 'pending'].map(s => `<span class="pill p-${s}">${ST_TH[s]}</span>`).join(' ')}</div>
     <div class="tbl-wrap" style="margin-top:10px"><table><tr><th>หน่วยงาน</th>${c.months.map(m => `<th style="text-align:center">${ymTxt(m)}</th>`).join('')}</tr>
     ${c.data.map(r => `<tr><td>${esc(r.unit)}</td>${r.cells.map(x => `<td style="text-align:center" title="${x.missing && x.missing.length ? 'ยังไม่ส่ง: ' + x.missing.join(', ') : ''}">${x.s === 'na' || x.s === 'future' ? '<span class="muted">·</span>' : `<span class="pill p-${x.s}">${x.got}/${x.due}</span>`}</td>`).join('')}</tr>`).join('')}
     </table></div><p class="small muted">ตัวเลข = ส่งแล้ว/ต้องส่ง · ชี้เมาส์เพื่อดูรหัสที่ยังไม่ส่ง · กำหนดส่งวันที่ ${S.boot.deadlineDay} ของเดือนถัดไป</p></div>`;
-  } catch (e) { $('cBody').textContent = e.message; }
+  }
 }
 
 /* ---------- ตั้งค่า (admin) ---------- */
@@ -409,12 +482,16 @@ async function pAdmin() {
   <tr><th>รหัส</th><th>ตัวชี้วัด</th><th>ระดับ</th><th>หน่วยงาน</th><th>ความถี่</th><th>เป้าหมาย</th><th></th></tr>
   ${S.boot.kpis.map(k => `<tr><td>${esc(k.code)}</td><td>${esc(k.name)}</td><td>${esc(k.level)}</td><td>${esc(k.unit)}</td><td>${FREQ_TH[k.freq]}</td><td class="small">${targetTxt(k)}</td><td><button class="btn ghost sm" onclick="editKpi('${esc(k.code)}')">แก้ไข</button></td></tr>`).join('')}
   </table></div></div>`;
-  try {
-    const r = await api('listUsers'); S.users = r.users;
+  try { await swr('users', () => api('listUsers'), renderUsers); } catch (e) { $('uBody').textContent = e.message; }
+}
+function renderUsers(r) {
+  if (!$('uBody')) return;
+  S.users = r.users;
+  {
     $('uBody').className = 'tbl-wrap';
     $('uBody').innerHTML = `<table><tr><th>อีเมล</th><th>ชื่อ</th><th>บทบาท</th><th>หน่วยงาน</th><th>ใช้งาน</th><th></th></tr>
     ${r.users.map((u, i) => `<tr><td>${esc(u.email)}</td><td>${esc(u.name)}</td><td>${ROLE_TH[u.role] || esc(u.role)}</td><td class="small">${esc(u.units)}</td><td>${String(u.active).toUpperCase() === 'TRUE' || u.active === true ? '✅' : '⛔'}</td><td><button class="btn ghost sm" onclick="editUser(${i})">แก้ไข</button></td></tr>`).join('')}</table>`;
-  } catch (e) { $('uBody').textContent = e.message; }
+  }
 }
 function modal(html, onSave) {
   const bg = document.createElement('div'); bg.className = 'modal-bg';
@@ -435,7 +512,7 @@ function editUser(i) {
     async bg => {
       await api('saveUser', { data: { email: bg.querySelector('#fEmail').value, name: bg.querySelector('#fName').value, role: bg.querySelector('#fRole').value,
         units: [...bg.querySelectorAll('.fU:checked')].map(x => x.value).join(', '), active: bg.querySelector('#fAct').checked } });
-      toast('บันทึกผู้ใช้แล้ว'); pAdmin();
+      toast('บันทึกผู้ใช้แล้ว'); LS.del('users'); pAdmin();
     });
 }
 function editKpi(code) {
@@ -462,12 +539,13 @@ function editKpi(code) {
       const g = id => bg.querySelector('#' + id).value;
       await api('saveKpi', { data: { code: g('kCode'), name: g('kName'), level: g('kLevel'), strategy: g('kStr'), unit: g('kUnit'), freq: g('kFreq'), type: g('kType'),
         mult: g('kMult'), ytd: g('kYtd'), op: g('kOp'), target: g('kTarget'), unitLabel: g('kUL'), aLabel: g('kA'), bLabel: g('kB'), active: bg.querySelector('#kAct').checked } });
-      toast('บันทึกตัวชี้วัดแล้ว'); S.boot = await api('bootstrap'); pAdmin();
+      toast('บันทึกตัวชี้วัดแล้ว'); S.boot = await api('bootstrap'); LS.set('boot', S.boot); LS.del('dash_'); LS.del('comp_'); pAdmin();
     });
 }
 
 /* ---------- เริ่มต้น ---------- */
-if (API_URL.startsWith('PASTE')) { loginMsg('ยังไม่ได้ตั้งค่า API_URL ในไฟล์ index.html'); }
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => { });
+if (API_URL.startsWith('PASTE')) { loginMsg('ยังไม่ได้ตั้งค่า API_URL ในไฟล์ config.js'); }
 else if (S.token) start();
 </script>
 </body>
