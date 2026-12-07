@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KPI รายเดือน รพ.ร้องกวาง</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#1d4ed8;--blue2:#2563eb;--light:#eff6ff;--line:#e2e8f0;--text:#0f172a;--muted:#64748b;
+--green:#16a34a;--amber:#d97706;--red:#dc2626;--gray:#94a3b8;--bg:#f8fafc;--side:250px}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Sarabun',sans-serif;font-size:15px;color:var(--text);background:var(--bg)}
+button,input,select,textarea{font-family:inherit;font-size:15px}
+.hidden{display:none!important}
+/* login */
+#login{min-height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#1e3a8a,#2563eb)}
+.login-card{background:#fff;border-radius:16px;padding:32px;width:min(400px,92vw);box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.login-card h1{margin:0 0 4px;font-size:22px;color:var(--blue)}
+.login-card p{margin:0 0 20px;color:var(--muted)}
+label{display:block;font-weight:600;margin:12px 0 6px}
+input,select,textarea{width:100%;padding:10px 12px;border:1px solid #cbd5e1;border-radius:8px;background:#fff}
+input:focus,select:focus,textarea:focus{outline:2px solid #93c5fd;border-color:var(--blue2)}
+.btn{background:var(--blue);color:#fff;border:0;border-radius:8px;padding:10px 18px;font-weight:600;cursor:pointer}
+.btn:hover{background:var(--blue2)}.btn:disabled{opacity:.6;cursor:wait}
+.btn.ghost{background:#fff;color:var(--blue);border:1px solid #bfdbfe}
+.btn.sm{padding:6px 12px;font-size:14px}
+.w100{width:100%;margin-top:16px}
+.msg{margin-top:12px;font-size:14px}.msg.err{color:var(--red)}.msg.ok{color:var(--green)}
+.otp{font-size:26px;letter-spacing:8px;text-align:center}
+/* layout */
+#app{display:flex;min-height:100vh}
+aside{width:var(--side);background:#0f2a6b;color:#dbeafe;position:fixed;top:0;bottom:0;left:0;display:flex;flex-direction:column;z-index:30;transition:transform .2s}
+.brand{padding:20px 18px;border-bottom:1px solid rgba(255,255,255,.12)}
+.brand b{display:block;color:#fff;font-size:17px}.brand small{opacity:.75}
+.ver{display:inline-block;margin-top:6px;background:rgba(255,255,255,.15);padding:2px 8px;border-radius:99px;font-size:12px}
+nav a{display:flex;gap:10px;align-items:center;padding:12px 20px;color:#dbeafe;text-decoration:none;cursor:pointer;border-left:4px solid transparent}
+nav a:hover{background:rgba(255,255,255,.08)}
+nav a.active{background:rgba(255,255,255,.14);border-left-color:#60a5fa;color:#fff;font-weight:600}
+.side-foot{margin-top:auto;padding:16px 20px;font-size:13px;border-top:1px solid rgba(255,255,255,.12)}
+.side-foot a{color:#93c5fd;cursor:pointer}
+main{flex:1;margin-left:var(--side);min-width:0}
+.topbar{display:flex;align-items:center;gap:12px;background:#fff;border-bottom:1px solid var(--line);padding:12px 24px;position:sticky;top:0;z-index:20}
+.topbar h2{margin:0;font-size:19px;flex:1}
+#burger{display:none;background:none;border:0;font-size:24px;cursor:pointer;color:var(--blue)}
+.content{padding:24px;max-width:1400px}
+.overlay{display:none}
+@media(max-width:860px){
+  aside{transform:translateX(-100%)}aside.open{transform:none}
+  main{margin-left:0}#burger{display:block}
+  .overlay.show{display:block;position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:25}
+  .content{padding:14px}
+}
+/* components */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-bottom:18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px}
+.card .k{color:var(--muted);font-size:13px}.card .v{font-size:28px;font-weight:700;margin-top:4px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:18px}
+.panel h3{margin:0 0 12px;font-size:17px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end}
+.row>div{min-width:160px}
+table{width:100%;border-collapse:collapse}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:var(--light);font-weight:600;font-size:14px;position:sticky;top:0}
+.tbl-wrap{overflow-x:auto}
+.num{text-align:right;white-space:nowrap}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:middle}
+.s-green{background:var(--green)}.s-amber{background:var(--amber)}.s-red{background:var(--red)}.s-nodata,.s-notarget{background:var(--gray)}
+.pill{display:inline-block;padding:2px 10px;border-radius:99px;font-size:13px;font-weight:600;white-space:nowrap}
+.p-ontime{background:#dcfce7;color:#166534}.p-late{background:#fef3c7;color:#92400e}.p-partial{background:#ffedd5;color:#9a3412}
+.p-missing{background:#fee2e2;color:#991b1b}.p-pending{background:#e0f2fe;color:#075985}.p-na,.p-future{background:#f1f5f9;color:#94a3b8}
+.muted{color:var(--muted)}.small{font-size:13px}
+.grp td{background:#f1f5f9;font-weight:700;color:var(--blue)}
+.inp-sm{width:110px;padding:6px 8px}
+.result{font-weight:700;color:var(--blue)}
+.deadline{font-size:15px}.deadline b{color:var(--blue)}
+.deadline.over b{color:var(--red)}
+.tag{font-size:12px;background:#e0e7ff;color:#3730a3;border-radius:6px;padding:1px 6px;margin-left:4px}
+.toast{position:fixed;bottom:20px;right:20px;background:#0f172a;color:#fff;padding:12px 18px;border-radius:10px;z-index:99;opacity:0;transition:.3s}
+.toast.show{opacity:1}
+.loading{padding:40px;text-align:center;color:var(--muted)}
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center;z-index:60}
+.modal{background:#fff;border-radius:14px;padding:22px;width:min(640px,94vw);max-height:90vh;overflow:auto}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+@media(max-width:600px){.grid2{grid-template-columns:1fr}}
+.legend span{margin-right:14px;font-size:13px}
+/* print for กกบ. */
+.print-head{display:none}
+@media print{
+  aside,.topbar,.no-print{display:none!important}
+  main{margin:0}.content{padding:0}
+  .print-head{display:block;margin-bottom:10px}
+  body{background:#fff;font-size:12px}
+  .panel{border:0;padding:0}
+  th{position:static}
+  @page{size:A4 landscape;margin:12mm}
+}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<section id="login">
+  <div class="login-card">
+    <h1>KPI รายเดือน</h1>
+    <p>โรงพยาบาลร้องกวาง · เข้าสู่ระบบด้วย Gmail ที่ได้รับสิทธิ์</p>
+    <div id="stepEmail">
+      <label>อีเมล (Gmail)</label>
+      <input id="email" type="email" placeholder="name@gmail.com" autocomplete="email">
+      <button class="btn w100" id="btnOtp">ขอรหัส OTP</button>
+    </div>
+    <div id="stepOtp" class="hidden">
+      <label>รหัส OTP 6 หลัก (ส่งไปที่ <span id="otpTo"></span>)</label>
+      <input id="otp" class="otp" maxlength="6" inputmode="numeric" autocomplete="one-time-code">
+      <button class="btn w100" id="btnVerify">เข้าสู่ระบบ</button>
+      <button class="btn ghost w100" id="btnBack">เปลี่ยนอีเมล / ขอรหัสใหม่</button>
+    </div>
+    <div id="loginMsg" class="msg"></div>
+    <p class="small muted" style="margin:18px 0 0">ระบบจะจำเครื่องนี้ไว้ 30 วัน · <span class="verTxt"></span></p>
+  </div>
+</section>
+
+<!-- APP -->
+<div id="app" class="hidden">
+  <aside id="side">
+    <div class="brand"><b>KPI รายเดือน</b><small>รพ.ร้องกวาง · ส่งภายในวันที่ <span class="ddTxt">3</span></small><br><span class="ver verTxt"></span></div>
+    <nav id="nav"></nav>
+    <div class="side-foot"><div id="meName"></div><div class="muted small" id="meRole" style="color:#93c5fd"></div><a id="btnLogout">ออกจากระบบ</a></div>
+  </aside>
+  <div class="overlay" id="overlay"></div>
+  <main>
+    <div class="topbar"><button id="burger">☰</button><h2 id="pageTitle"></h2><span class="small muted verTxt"></span></div>
+    <div class="content" id="view"></div>
+  </main>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ====== ตั้งค่า: ใส่ URL ของ GAS Web App (Deploy > Web app) ====== */
+const API_URL = 'https://script.google.com/macros/s/AKfycbxnSPZZLC2v_kQcUEFQxLYgrqxVFAuf7UJTW8ICM2m94wMW6s9_YIe0fNO66gfl2b3w4A/exec';
+const FRONT_VERSION = '1.0.0';
+
+const TH_M = ['', 'ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
+const TH_FULL = ['', 'มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน', 'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม'];
+const ROLE_TH = { admin: 'ผู้ดูแลระบบ', exec: 'กรรมการบริหาร (กกบ.)', unit: 'ผู้ส่งข้อมูลหน่วยงาน' };
+const ST_TH = { ontime: 'ส่งตรงเวลา', late: 'ส่งช้า', partial: 'ส่งไม่ครบ', missing: 'ยังไม่ส่ง', pending: 'รอส่ง', na: '–', future: '' };
+const KPI_ST_TH = { green: 'ผ่านเป้า', amber: 'ใกล้เป้า', red: 'ต่ำกว่าเป้า', nodata: 'ยังไม่มีข้อมูล', notarget: 'ยังไม่ตั้งเป้า' };
+const FREQ_TH = { M: 'รายเดือน', Q: 'รายไตรมาส', Y: 'รายปี' };
+
+const S = { token: localStorage.getItem('kpi_token') || '', boot: null, page: 'home' };
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const ymTxt = ym => TH_M[ym % 100] + ' ' + String(Math.floor(ym / 100) + 543).slice(2);
+const ymFull = ym => TH_FULL[ym % 100] + ' ' + (Math.floor(ym / 100) + 543);
+const fmt = v => (v === null || v === undefined || v === '') ? '–' : (typeof v === 'number' ? v.toLocaleString('th-TH', { maximumFractionDigits: 2 }) : esc(v));
+document.querySelectorAll('.verTxt').forEach(e => e.textContent = 'v' + FRONT_VERSION);
+
+async function api(action, data = {}) {
+  const res = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(Object.assign({ action, token: S.token }, data)) });
+  const j = await res.json();
+  if (!j.ok) { if (j.code === 'AUTH') { doLogout(true); } throw new Error(j.error || 'เกิดข้อผิดพลาด'); }
+  return j;
+}
+function toast(t) { const el = $('toast'); el.textContent = t; el.classList.add('show'); setTimeout(() => el.classList.remove('show'), 2600); }
+function busy(btn, on, txt) { if (!btn) return; btn.disabled = on; if (on) { btn.dataset.t = btn.textContent; btn.textContent = txt || 'กำลังทำงาน...'; } else if (btn.dataset.t) btn.textContent = btn.dataset.t; }
+
+/* ---------- LOGIN ---------- */
+function loginMsg(t, ok) { $('loginMsg').textContent = t || ''; $('loginMsg').className = 'msg ' + (ok ? 'ok' : 'err'); }
+$('btnOtp').onclick = async () => {
+  const email = $('email').value.trim().toLowerCase();
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return loginMsg('กรุณากรอกอีเมลให้ถูกต้อง');
+  busy($('btnOtp'), true, 'กำลังส่งรหัส...'); loginMsg('');
+  try {
+    await api('requestOtp', { email });
+    localStorage.setItem('kpi_email', email);
+    $('otpTo').textContent = email; $('stepEmail').classList.add('hidden'); $('stepOtp').classList.remove('hidden');
+    loginMsg('ส่งรหัสไปที่อีเมลแล้ว (ใช้ได้ 10 นาที)', true); $('otp').focus();
+  } catch (e) { loginMsg(e.message); } finally { busy($('btnOtp'), false); }
+};
+$('btnVerify').onclick = async () => {
+  busy($('btnVerify'), true, 'กำลังตรวจสอบ...'); loginMsg('');
+  try {
+    const r = await api('verifyOtp', { email: $('otpTo').textContent, otp: $('otp').value });
+    S.token = r.token; localStorage.setItem('kpi_token', r.token); await start();
+  } catch (e) { loginMsg(e.message); } finally { busy($('btnVerify'), false); }
+};
+$('otp').addEventListener('keydown', e => { if (e.key === 'Enter') $('btnVerify').click(); });
+$('email').addEventListener('keydown', e => { if (e.key === 'Enter') $('btnOtp').click(); });
+$('btnBack').onclick = () => { $('stepOtp').classList.add('hidden'); $('stepEmail').classList.remove('hidden'); loginMsg(''); };
+$('email').value = localStorage.getItem('kpi_email') || '';
+
+async function doLogout(silent) {
+  if (!silent && S.token) { try { await api('logout'); } catch (e) { } }
+  S.token = ''; localStorage.removeItem('kpi_token');
+  $('app').classList.add('hidden'); $('login').classList.remove('hidden');
+  $('stepOtp').classList.add('hidden'); $('stepEmail').classList.remove('hidden');
+}
+$('btnLogout').onclick = () => doLogout(false);
+
+/* ---------- SHELL ---------- */
+const PAGES = [
+  { id: 'home', icon: '🏠', t: 'หน้าหลัก', roles: ['unit', 'exec', 'admin'] },
+  { id: 'submit', icon: '📝', t: 'ส่งข้อมูลรายเดือน', roles: ['unit', 'admin'] },
+  { id: 'dash', icon: '📊', t: 'Dashboard กกบ.', roles: ['unit', 'exec', 'admin'] },
+  { id: 'comp', icon: '📅', t: 'ติดตามการส่ง', roles: ['unit', 'exec', 'admin'] },
+  { id: 'admin', icon: '⚙️', t: 'ตั้งค่า KPI / ผู้ใช้', roles: ['admin'] }
+];
+async function start() {
+  $('login').classList.add('hidden'); $('app').classList.remove('hidden');
+  $('view').innerHTML = '<div class="loading">กำลังโหลด...</div>';
+  try { S.boot = await api('bootstrap'); }
+  catch (e) { $('view').innerHTML = '<div class="loading">' + esc(e.message) + '</div>'; return; }
+  const u = S.boot.user;
+  $('meName').textContent = u.name || u.email;
+  $('meRole').textContent = ROLE_TH[u.role] + (u.units.length ? ' · ' + u.units.join(', ') : '');
+  document.querySelectorAll('.ddTxt').forEach(e => e.textContent = S.boot.deadlineDay);
+  document.querySelectorAll('.verTxt').forEach(e => e.textContent = 'v' + FRONT_VERSION + (S.boot.version !== FRONT_VERSION ? ' / API v' + S.boot.version : ''));
+  $('nav').innerHTML = PAGES.filter(p => p.roles.includes(u.role)).map(p => `<a data-p="${p.id}">${p.icon} ${p.t}</a>`).join('');
+  $('nav').querySelectorAll('a').forEach(a => a.onclick = () => go(a.dataset.p));
+  go(location.hash.slice(1) || (u.role === 'exec' ? 'dash' : 'home'));
+}
+function go(p) {
+  const u = S.boot.user; const page = PAGES.find(x => x.id === p && x.roles.includes(u.role)) || PAGES[0];
+  S.page = page.id; location.hash = page.id; $('pageTitle').textContent = page.t;
+  $('nav').querySelectorAll('a').forEach(a => a.classList.toggle('active', a.dataset.p === page.id));
+  closeSide();
+  ({ home: pHome, submit: pSubmit, dash: pDash, comp: pComp, admin: pAdmin })[page.id]();
+}
+$('burger').onclick = () => { $('side').classList.add('open'); $('overlay').classList.add('show'); };
+$('overlay').onclick = closeSide;
+function closeSide() { $('side').classList.remove('open'); $('overlay').classList.remove('show'); }
+
+/* ---------- helpers ---------- */
+function isDue(k, ym) { const m = ym % 100; if (k.freq === 'Q') return [12, 3, 6, 9].includes(m); if (k.freq === 'Y') return m === 9; return true; }
+function myUnits() { const u = S.boot.user; return u.role === 'admin' ? S.boot.units : u.units; }
+function fyMonths(fy) { const y = fy - 543, out = []; for (let i = 0; i < 12; i++) { const d = new Date(y - 1, 9 + i, 1); out.push(d.getFullYear() * 100 + d.getMonth() + 1); } return out; }
+function fyOf(ym) { const y = Math.floor(ym / 100), m = ym % 100; return (m >= 10 ? y + 1 : y) + 543; }
+function deadlineOf(ym) { const y = Math.floor(ym / 100), m = ym % 100; return new Date(y, m, S.boot.deadlineDay, 23, 59, 59); }
+function calc(k, a, b, v) {
+  if (k.type === 'ratio') { if (a === '' || b === '' || Number(b) === 0) return ''; return Math.round(Number(a) / Number(b) * k.mult * 100) / 100; }
+  if (k.type === 'count' || k.type === 'value') return v === '' ? '' : Number(v);
+  return '';
+}
+function targetTxt(k) { return k.target === '' ? '<span class="muted">ยังไม่ตั้ง</span>' : esc((k.op === '=' ? '' : k.op + ' ') + k.target + (k.unitLabel && k.type !== 'text' ? ' ' + k.unitLabel : '')); }
+function fyOptions(sel) { const cur = S.boot.fy; return [cur + 1, cur, cur - 1, cur - 2].map(y => `<option value="${y}" ${y == sel ? 'selected' : ''}>ปีงบ ${y}</option>`).join(''); }
+
+/* ---------- หน้าหลัก ---------- */
+async function pHome() {
+  const b = S.boot, rm = b.reportMonth, dl = new Date(b.deadline);
+  const daysLeft = Math.ceil((dl - new Date()) / 86400000);
+  const over = daysLeft < 0;
+  $('view').innerHTML = `
+  <div class="panel"><div class="deadline ${over ? 'over' : ''}">รอบรายงานปัจจุบัน: <b>เดือน${ymFull(rm)}</b> · กำหนดส่ง <b>${dl.toLocaleDateString('th-TH', { day: 'numeric', month: 'long', year: 'numeric' })}</b>
+  ${over ? ' · <b>เลยกำหนดแล้ว</b> (ยังส่งได้ แต่จะบันทึกว่าส่งช้า)' : ' · เหลืออีก <b>' + Math.max(daysLeft, 0) + ' วัน</b>'}</div></div>
+  <div id="homeBody" class="loading">กำลังโหลด...</div>`;
+  try {
+    const c = await api('compliance', { fy: fyOf(rm) });
+    const mine = b.user.role === 'unit' ? c.data.filter(r => b.user.units.includes(r.unit)) : c.data;
+    const cellOf = r => r.cells.find(x => x.m === rm) || {};
+    const cnt = s => mine.filter(r => cellOf(r).s === s).length;
+    $('homeBody').className = '';
+    $('homeBody').innerHTML = `
+    <div class="cards">
+      <div class="card"><div class="k">หน่วยงานที่ต้องส่ง</div><div class="v">${mine.filter(r => !['na', 'future'].includes(cellOf(r).s)).length}</div></div>
+      <div class="card"><div class="k">ส่งตรงเวลา</div><div class="v" style="color:var(--green)">${cnt('ontime')}</div></div>
+      <div class="card"><div class="k">รอส่ง / ไม่ครบ</div><div class="v" style="color:var(--blue)">${cnt('pending') + cnt('partial')}</div></div>
+      <div class="card"><div class="k">ยังไม่ส่ง / ส่งช้า</div><div class="v" style="color:var(--red)">${cnt('missing') + cnt('late')}</div></div>
+    </div>
+    <div class="panel"><h3>สถานะการส่งเดือน${ymFull(rm)}${b.user.role === 'unit' ? ' (หน่วยงานของฉัน)' : ''}</h3><div class="tbl-wrap"><table>
+      <tr><th>หน่วยงาน</th><th>สถานะ</th><th class="num">ส่งแล้ว / ต้องส่ง</th><th>ตัวชี้วัดที่ยังไม่ส่ง</th><th class="no-print"></th></tr>
+      ${mine.map(r => { const x = cellOf(r); return `<tr><td>${esc(r.unit)}</td><td><span class="pill p-${x.s}">${ST_TH[x.s] || '–'}</span></td>
+      <td class="num">${x.due ? x.got + ' / ' + x.due : '–'}</td><td class="small">${(x.missing || []).join(', ') || '–'}</td>
+      <td class="no-print">${(b.user.role !== 'exec' && (myUnits().includes(r.unit)) && x.due) ? `<button class="btn sm" onclick="S.preUnit='${esc(r.unit)}';go('submit')">ส่งข้อมูล</button>` : ''}</td></tr>`; }).join('')}
+    </table></div></div>`;
+  } catch (e) { $('homeBody').innerHTML = esc(e.message); }
+}
+
+/* ---------- ส่งข้อมูล ---------- */
+async function pSubmit() {
+  const b = S.boot, units = myUnits();
+  if (!units.length) { $('view').innerHTML = '<div class="panel">บัญชีนี้ยังไม่ได้ผูกกับหน่วยงาน กรุณาแจ้งผู้ดูแลระบบ</div>'; return; }
+  const months = []; for (let i = 0; i < 12; i++) { const d = new Date(); d.setDate(1); d.setMonth(d.getMonth() - 1 - i); months.push(d.getFullYear() * 100 + d.getMonth() + 1); }
+  const unit = S.preUnit && units.includes(S.preUnit) ? S.preUnit : units[0]; S.preUnit = null;
+  $('view').innerHTML = `<div class="panel no-print"><div class="row">
+    <div><label>เดือนข้อมูล</label><select id="sMonth">${months.map(m => `<option value="${m}">${ymFull(m)}</option>`).join('')}</select></div>
+    <div><label>หน่วยงาน</label><select id="sUnit">${units.map(x => `<option ${x === unit ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select></div>
+    <div><label><input type="checkbox" id="sAll" style="width:auto"> แสดงตัวชี้วัดที่ไม่ครบรอบส่ง</label></div>
+  </div><div id="sDl" class="small muted" style="margin-top:10px"></div></div>
+  <div id="sBody" class="loading">กำลังโหลด...</div>`;
+  ['sMonth', 'sUnit', 'sAll'].forEach(id => $(id).onchange = loadSubmit);
+  loadSubmit();
+}
+async function loadSubmit() {
+  const m = Number($('sMonth').value), unit = $('sUnit').value, all = $('sAll').checked;
+  const dl = deadlineOf(m), late = new Date() > dl;
+  $('sDl').innerHTML = `กำหนดส่งข้อมูลเดือน${ymFull(m)}: ภายใน ${dl.toLocaleDateString('th-TH', { day: 'numeric', month: 'long', year: 'numeric' })} ` + (late ? '<b style="color:var(--red)">(เลยกำหนด — ส่งได้แต่บันทึกว่าส่งช้า)</b>' : '');
+  $('sBody').className = 'loading'; $('sBody').textContent = 'กำลังโหลด...';
+  let entries = [];
+  try { entries = (await api('getEntries', { month: m })).entries; } catch (e) { $('sBody').textContent = e.message; return; }
+  const ks = S.boot.kpis.filter(k => k.unit === unit && (all || isDue(k, m)));
+  $('sBody').className = '';
+  if (!ks.length) { $('sBody').innerHTML = '<div class="panel">ไม่มีตัวชี้วัดที่ต้องส่งในเดือนนี้ (ติ๊ก "แสดงตัวชี้วัดที่ไม่ครบรอบส่ง" เพื่อดูทั้งหมด)</div>'; return; }
+  const E = {}; entries.forEach(e => E[e.code] = e);
+  $('sBody').innerHTML = `<div class="panel"><div class="tbl-wrap"><table id="sTbl">
+    <tr><th>ตัวชี้วัด</th><th>ข้อมูล</th><th class="num">ผลลัพธ์</th><th>เป้าหมาย</th><th>หมายเหตุ / วิเคราะห์</th><th>สถานะ</th></tr>
+    ${ks.map(k => { const e = E[k.code] || {}; const v = x => (x === undefined || x === null) ? '' : x;
+      let inp;
+      if (k.type === 'ratio') inp = `<div class="small muted">A: ${esc(k.aLabel)}</div><input class="inp-sm" data-f="a" type="number" step="any" value="${v(e.a)}">
+        <div class="small muted" style="margin-top:6px">B: ${esc(k.bLabel)}</div><input class="inp-sm" data-f="b" type="number" step="any" value="${v(e.b)}">`;
+      else if (k.type === 'text') inp = `<input data-f="text" value="${esc(v(e.text))}" placeholder="${esc(k.unitLabel)}">`;
+      else inp = `<input class="inp-sm" data-f="value" type="number" step="any" value="${v(e.value)}"> <span class="small muted">${esc(k.unitLabel)}</span>`;
+      return `<tr data-code="${esc(k.code)}"><td><b>${esc(k.code)}</b> ${esc(k.name)}<span class="tag">${FREQ_TH[k.freq]}</span></td><td>${inp}</td>
+      <td class="num result" data-r>${k.type === 'text' ? '' : fmt(e.result)}</td><td class="small">${targetTxt(k)}</td>
+      <td><textarea data-f="note" rows="2" placeholder="สาเหตุ/แผนแก้ไข (ถ้าไม่ผ่านเป้า)">${esc(v(e.note))}</textarea></td>
+      <td>${e.code ? `<span class="pill ${e.late ? 'p-late' : 'p-ontime'}">${e.late ? 'ส่งช้า' : 'ส่งแล้ว'}</span><div class="small muted">${new Date(e.updatedAt).toLocaleDateString('th-TH')}</div>` : '<span class="pill p-pending">ยังไม่ส่ง</span>'}</td></tr>`; }).join('')}
+  </table></div><div style="margin-top:14px;text-align:right"><button class="btn" id="btnSave">บันทึกและส่งข้อมูล</button></div></div>`;
+  const kmap = {}; ks.forEach(k => kmap[k.code] = k);
+  $('sTbl').querySelectorAll('tr[data-code]').forEach(tr => {
+    tr.querySelectorAll('input').forEach(i => i.oninput = () => {
+      const k = kmap[tr.dataset.code], g = f => { const el = tr.querySelector(`[data-f="${f}"]`); return el ? el.value : ''; };
+      if (k.type !== 'text') tr.querySelector('[data-r]').textContent = fmt(calc(k, g('a'), g('b'), g('value')));
+    });
+  });
+  $('btnSave').onclick = async () => {
+    const rows = [...$('sTbl').querySelectorAll('tr[data-code]')].map(tr => {
+      const g = f => { const el = tr.querySelector(`[data-f="${f}"]`); return el ? el.value : ''; };
+      return { code: tr.dataset.code, a: g('a'), b: g('b'), value: g('value'), text: g('text'), note: g('note') };
+    });
+    const bad = rows.find(r => { const k = kmap[r.code]; return k.type === 'ratio' && (r.a !== '' || r.b !== '') && (r.a === '' || r.b === '' || Number(r.b) === 0); });
+    if (bad) return toast('กรุณากรอก A และ B ให้ครบ (B ต้องไม่เป็น 0): ' + bad.code);
+    busy($('btnSave'), true, 'กำลังบันทึก...');
+    try { const r = await api('saveEntries', { month: m, rows }); toast('บันทึกแล้ว ' + r.saved + ' รายการ' + (r.late ? ' (ส่งช้า)' : '')); loadSubmit(); }
+    catch (e) { toast(e.message); } finally { busy($('btnSave'), false); }
+  };
+}
+
+/* ---------- Dashboard กกบ. ---------- */
+function spark(series) {
+  const pts = series.map((v, i) => [i, typeof v === 'number' ? v : null]).filter(p => p[1] !== null);
+  if (pts.length < 2) return '<span class="muted small">–</span>';
+  const vs = pts.map(p => p[1]), mn = Math.min(...vs), mx = Math.max(...vs), r = (mx - mn) || 1;
+  const W = 110, H = 28, x = i => 4 + i * (W - 8) / 11, y = v => H - 4 - (v - mn) / r * (H - 8);
+  return `<svg width="${W}" height="${H}"><polyline fill="none" stroke="#2563eb" stroke-width="2" points="${pts.map(p => x(p[0]) + ',' + y(p[1])).join(' ')}"/>
+  <circle cx="${x(pts[pts.length - 1][0])}" cy="${y(pts[pts.length - 1][1])}" r="3" fill="#1d4ed8"/></svg>`;
+}
+async function pDash() {
+  const fy = S.dashFy || S.boot.fy;
+  $('view').innerHTML = `<div class="panel no-print"><div class="row">
+    <div><label>ปีงบประมาณ</label><select id="dFy">${fyOptions(fy)}</select></div>
+    <div><label>ระดับ</label><select id="dLv"><option value="org">KPI องค์กร (รายงาน กกบ.)</option><option value="all">ทั้งหมด</option><option value="ติดตาม">ตัวติดตาม</option><option value="หน่วยงาน">KPI หน่วยงาน</option></select></div>
+    <div><label>ยุทธศาสตร์</label><select id="dSt"><option value="">ทั้งหมด</option><option>ย.1</option><option>ย.2</option><option>ย.3</option><option>ย.4</option><option>หน่วยงาน</option></select></div>
+    <div style="margin-left:auto"><button class="btn ghost" onclick="window.print()">🖨️ พิมพ์สำหรับประชุม</button></div>
+  </div></div><div id="dBody" class="loading">กำลังโหลด...</div>`;
+  $('dFy').onchange = () => { S.dashFy = Number($('dFy').value); pDash(); };
+  $('dLv').onchange = $('dSt').onchange = renderDash;
+  try { S.dash = await api('dashboard', { fy }); renderDash(); } catch (e) { $('dBody').textContent = e.message; }
+}
+function renderDash() {
+  const d = S.dash, lv = $('dLv').value, st = $('dSt').value;
+  const ks = d.kpis.filter(k => (lv === 'all' || (lv === 'org' ? k.level === 'องค์กร' : k.level === lv)) && (!st || k.strategy === st));
+  const c = s => ks.filter(k => k.status === s).length;
+  const rm = S.boot.reportMonth;
+  const comp = d.compliance.map(r => r.cells.find(x => x.m === rm) || {}).filter(x => x.s && !['na', 'future'].includes(x.s));
+  const onTime = comp.filter(x => x.s === 'ontime').length;
+  const strat = { 'ย.1': 'ยุทธศาสตร์ที่ 1 บริการคุณภาพ ปลอดภัย ไร้รอยต่อ', 'ย.2': 'ยุทธศาสตร์ที่ 2 เครือข่ายและสุขภาพชุมชน', 'ย.3': 'ยุทธศาสตร์ที่ 3 บุคลากรและองค์กรสมรรถนะสูง', 'ย.4': 'ยุทธศาสตร์ที่ 4 บริหารจัดการ ข้อมูล การเงิน สิ่งแวดล้อม', 'หน่วยงาน': 'KPI ระดับหน่วยงาน' };
+  const groups = [...new Set(ks.map(k => k.strategy))];
+  $('dBody').className = '';
+  $('dBody').innerHTML = `
+  <div class="print-head"><h2 style="margin:0">รายงานตัวชี้วัด รพ.ร้องกวาง ปีงบประมาณ ${d.fy}</h2><div>ข้อมูลถึงเดือน${ymFull(rm)} · พิมพ์ ${new Date().toLocaleDateString('th-TH')}</div></div>
+  <div class="cards">
+    <div class="card"><div class="k">ผ่านเป้า</div><div class="v" style="color:var(--green)">${c('green')}</div></div>
+    <div class="card"><div class="k">ใกล้เป้า (±10%)</div><div class="v" style="color:var(--amber)">${c('amber')}</div></div>
+    <div class="card"><div class="k">ต่ำกว่าเป้า</div><div class="v" style="color:var(--red)">${c('red')}</div></div>
+    <div class="card"><div class="k">ยังไม่มีข้อมูล / ไม่มีเป้า</div><div class="v" style="color:var(--gray)">${c('nodata') + c('notarget')}</div></div>
+    <div class="card"><div class="k">หน่วยงานส่งตรงเวลา (${ymTxt(rm)})</div><div class="v">${onTime}/${comp.length}</div></div>
+  </div>
+  <div class="panel"><div class="legend small"><span><i class="dot s-green"></i> ผ่านเป้า</span><span><i class="dot s-amber"></i> ใกล้เป้า</span><span><i class="dot s-red"></i> ต่ำกว่าเป้า</span><span><i class="dot s-nodata"></i> ไม่มีข้อมูล/เป้า</span>
+  <span class="muted">· KPI ที่เป็นยอดรวมรายปี เทียบกับเป้าตามสัดส่วนเดือนที่ผ่านไป</span></div>
+  <div class="tbl-wrap" style="margin-top:10px"><table>
+    <tr><th></th><th>ตัวชี้วัด</th><th>เป้าหมาย</th><th class="num">เดือนล่าสุด</th><th class="num">สะสมปีงบ</th><th>แนวโน้ม ต.ค.–ก.ย.</th><th>ผู้รับผิดชอบ</th><th>หมายเหตุล่าสุด</th></tr>
+    ${groups.map(g => `<tr class="grp"><td colspan="8">${esc(strat[g] || g)}</td></tr>` + ks.filter(k => k.strategy === g).map(k => `
+      <tr><td><i class="dot s-${k.status}" title="${KPI_ST_TH[k.status]}"></i></td><td><b>${esc(k.code)}</b> ${esc(k.name)}</td><td class="small">${targetTxt(k)}${k.proTarget !== k.target && k.proTarget ? `<div class="muted">ถึงตอนนี้ ${esc(k.op)} ${fmt(Number(k.proTarget))}</div>` : ''}</td>
+      <td class="num">${fmt(k.last)}${k.lastMonth ? `<div class="small muted">${ymTxt(k.lastMonth)}</div>` : ''}</td><td class="num"><b>${fmt(k.ytd)}</b></td>
+      <td>${spark(k.series)}</td><td class="small">${esc(k.unit)}</td><td class="small">${esc(k.lastNote || '')}</td></tr>`).join('')).join('')}
+  </table></div></div>`;
+}
+
+/* ---------- ติดตามการส่ง ---------- */
+async function pComp() {
+  const fy = S.compFy || S.boot.fy;
+  $('view').innerHTML = `<div class="panel no-print"><div class="row"><div><label>ปีงบประมาณ</label><select id="cFy">${fyOptions(fy)}</select></div>
+  <div style="margin-left:auto"><button class="btn ghost" onclick="window.print()">🖨️ พิมพ์</button></div></div></div><div id="cBody" class="loading">กำลังโหลด...</div>`;
+  $('cFy').onchange = () => { S.compFy = Number($('cFy').value); pComp(); };
+  try {
+    const c = await api('compliance', { fy });
+    $('cBody').className = '';
+    $('cBody').innerHTML = `<div class="print-head"><h2 style="margin:0">การส่งข้อมูลตัวชี้วัดรายเดือน ปีงบประมาณ ${fy}</h2></div>
+    <div class="panel"><div class="legend small">${['ontime', 'late', 'partial', 'missing', 'pending'].map(s => `<span class="pill p-${s}">${ST_TH[s]}</span>`).join(' ')}</div>
+    <div class="tbl-wrap" style="margin-top:10px"><table><tr><th>หน่วยงาน</th>${c.months.map(m => `<th style="text-align:center">${ymTxt(m)}</th>`).join('')}</tr>
+    ${c.data.map(r => `<tr><td>${esc(r.unit)}</td>${r.cells.map(x => `<td style="text-align:center" title="${x.missing && x.missing.length ? 'ยังไม่ส่ง: ' + x.missing.join(', ') : ''}">${x.s === 'na' || x.s === 'future' ? '<span class="muted">·</span>' : `<span class="pill p-${x.s}">${x.got}/${x.due}</span>`}</td>`).join('')}</tr>`).join('')}
+    </table></div><p class="small muted">ตัวเลข = ส่งแล้ว/ต้องส่ง · ชี้เมาส์เพื่อดูรหัสที่ยังไม่ส่ง · กำหนดส่งวันที่ ${S.boot.deadlineDay} ของเดือนถัดไป</p></div>`;
+  } catch (e) { $('cBody').textContent = e.message; }
+}
+
+/* ---------- ตั้งค่า (admin) ---------- */
+async function pAdmin() {
+  $('view').innerHTML = `<div class="panel"><h3>ผู้ใช้งาน (Gmail ที่อนุญาต)</h3><div style="margin-bottom:10px"><button class="btn sm" onclick="editUser()">+ เพิ่มผู้ใช้</button></div><div id="uBody" class="loading">กำลังโหลด...</div></div>
+  <div class="panel"><h3>ทะเบียนตัวชี้วัด</h3><div style="margin-bottom:10px"><button class="btn sm" onclick="editKpi()">+ เพิ่มตัวชี้วัด</button></div><div class="tbl-wrap"><table>
+  <tr><th>รหัส</th><th>ตัวชี้วัด</th><th>ระดับ</th><th>หน่วยงาน</th><th>ความถี่</th><th>เป้าหมาย</th><th></th></tr>
+  ${S.boot.kpis.map(k => `<tr><td>${esc(k.code)}</td><td>${esc(k.name)}</td><td>${esc(k.level)}</td><td>${esc(k.unit)}</td><td>${FREQ_TH[k.freq]}</td><td class="small">${targetTxt(k)}</td><td><button class="btn ghost sm" onclick="editKpi('${esc(k.code)}')">แก้ไข</button></td></tr>`).join('')}
+  </table></div></div>`;
+  try {
+    const r = await api('listUsers'); S.users = r.users;
+    $('uBody').className = 'tbl-wrap';
+    $('uBody').innerHTML = `<table><tr><th>อีเมล</th><th>ชื่อ</th><th>บทบาท</th><th>หน่วยงาน</th><th>ใช้งาน</th><th></th></tr>
+    ${r.users.map((u, i) => `<tr><td>${esc(u.email)}</td><td>${esc(u.name)}</td><td>${ROLE_TH[u.role] || esc(u.role)}</td><td class="small">${esc(u.units)}</td><td>${String(u.active).toUpperCase() === 'TRUE' || u.active === true ? '✅' : '⛔'}</td><td><button class="btn ghost sm" onclick="editUser(${i})">แก้ไข</button></td></tr>`).join('')}</table>`;
+  } catch (e) { $('uBody').textContent = e.message; }
+}
+function modal(html, onSave) {
+  const bg = document.createElement('div'); bg.className = 'modal-bg';
+  bg.innerHTML = `<div class="modal">${html}<div style="margin-top:16px;text-align:right"><button class="btn ghost" id="mCancel">ยกเลิก</button> <button class="btn" id="mSave">บันทึก</button></div></div>`;
+  document.body.appendChild(bg);
+  bg.querySelector('#mCancel').onclick = () => bg.remove();
+  bg.querySelector('#mSave').onclick = async () => { const b = bg.querySelector('#mSave'); busy(b, true, 'กำลังบันทึก...'); try { await onSave(bg); bg.remove(); } catch (e) { toast(e.message); busy(b, false); } };
+}
+function editUser(i) {
+  const u = i === undefined ? { email: '', name: '', units: '', role: 'unit', active: true } : S.users[i];
+  const cur = String(u.units || '').split(',').map(s => s.trim());
+  modal(`<h3>${i === undefined ? 'เพิ่ม' : 'แก้ไข'}ผู้ใช้</h3>
+    <label>Gmail</label><input id="fEmail" value="${esc(u.email)}" ${i !== undefined ? 'readonly' : ''}>
+    <label>ชื่อ-สกุล</label><input id="fName" value="${esc(u.name)}">
+    <label>บทบาท</label><select id="fRole">${Object.keys(ROLE_TH).map(r => `<option value="${r}" ${u.role === r ? 'selected' : ''}>${ROLE_TH[r]}</option>`).join('')}</select>
+    <label>หน่วยงานที่รับผิดชอบส่งข้อมูล</label><div style="columns:2">${S.boot.units.map(x => `<label style="font-weight:400;margin:4px 0"><input type="checkbox" class="fU" value="${esc(x)}" style="width:auto" ${cur.includes(x) ? 'checked' : ''}> ${esc(x)}</label>`).join('')}</div>
+    <label><input type="checkbox" id="fAct" style="width:auto" ${(u.active === true || String(u.active).toUpperCase() === 'TRUE') ? 'checked' : ''}> เปิดใช้งาน</label>`,
+    async bg => {
+      await api('saveUser', { data: { email: bg.querySelector('#fEmail').value, name: bg.querySelector('#fName').value, role: bg.querySelector('#fRole').value,
+        units: [...bg.querySelectorAll('.fU:checked')].map(x => x.value).join(', '), active: bg.querySelector('#fAct').checked } });
+      toast('บันทึกผู้ใช้แล้ว'); pAdmin();
+    });
+}
+function editKpi(code) {
+  const k = S.boot.kpis.find(x => x.code === code) || { code: '', name: '', level: 'องค์กร', strategy: 'ย.1', unit: '', freq: 'M', type: 'ratio', mult: 100, ytd: 'sum', op: '>=', target: '', unitLabel: '%', aLabel: '', bLabel: '', note: '' };
+  const sel = (id, opts, v) => `<select id="${id}">${opts.map(o => { const [val, t] = Array.isArray(o) ? o : [o, o]; return `<option value="${esc(val)}" ${String(v) === String(val) ? 'selected' : ''}>${esc(t)}</option>`; }).join('')}</select>`;
+  modal(`<h3>${code ? 'แก้ไข' : 'เพิ่ม'}ตัวชี้วัด</h3><div class="grid2">
+    <div><label>รหัส</label><input id="kCode" value="${esc(k.code)}" ${code ? 'readonly' : ''}></div>
+    <div><label>หน่วยงานผู้ส่ง</label><input id="kUnit" list="unitList" value="${esc(k.unit)}"><datalist id="unitList">${S.boot.units.map(u => `<option>${esc(u)}</option>`).join('')}</datalist></div></div>
+    <label>ชื่อตัวชี้วัด</label><input id="kName" value="${esc(k.name)}">
+    <div class="grid2">
+    <div><label>ระดับ</label>${sel('kLevel', ['องค์กร', 'ติดตาม', 'หน่วยงาน'], k.level)}</div>
+    <div><label>ยุทธศาสตร์</label>${sel('kStr', ['ย.1', 'ย.2', 'ย.3', 'ย.4', 'หน่วยงาน'], k.strategy)}</div>
+    <div><label>ความถี่</label>${sel('kFreq', [['M', 'รายเดือน'], ['Q', 'รายไตรมาส'], ['Y', 'รายปี']], k.freq)}</div>
+    <div><label>ชนิดข้อมูล</label>${sel('kType', [['ratio', 'สัดส่วน A/B'], ['count', 'จำนวน'], ['value', 'ค่าตัวเลข'], ['text', 'ข้อความ']], k.type)}</div>
+    <div><label>ตัวคูณ (100, 1000, 100000)</label><input id="kMult" type="number" value="${esc(k.mult)}"></div>
+    <div><label>วิธีคิดสะสมปีงบ</label>${sel('kYtd', [['sum', 'รวมทั้งปี (ΣA/ΣB)'], ['sumA_lastB', 'ΣA / B ล่าสุด'], ['last', 'ค่าล่าสุด']], k.ytd)}</div>
+    <div><label>เงื่อนไข</label>${sel('kOp', ['>=', '>', '<=', '<', '='], k.op)}</div>
+    <div><label>เป้าหมาย</label><input id="kTarget" value="${esc(k.target)}"></div>
+    <div><label>หน่วยนับ</label><input id="kUL" value="${esc(k.unitLabel)}"></div><div></div>
+    <div><label>A (ตัวตั้ง)</label><input id="kA" value="${esc(k.aLabel)}"></div>
+    <div><label>B (ตัวหาร)</label><input id="kB" value="${esc(k.bLabel)}"></div></div>
+    <label><input type="checkbox" id="kAct" style="width:auto" checked> ใช้งาน</label>`,
+    async bg => {
+      const g = id => bg.querySelector('#' + id).value;
+      await api('saveKpi', { data: { code: g('kCode'), name: g('kName'), level: g('kLevel'), strategy: g('kStr'), unit: g('kUnit'), freq: g('kFreq'), type: g('kType'),
+        mult: g('kMult'), ytd: g('kYtd'), op: g('kOp'), target: g('kTarget'), unitLabel: g('kUL'), aLabel: g('kA'), bLabel: g('kB'), active: bg.querySelector('#kAct').checked } });
+      toast('บันทึกตัวชี้วัดแล้ว'); S.boot = await api('bootstrap'); pAdmin();
+    });
+}
+
+/* ---------- เริ่มต้น ---------- */
+if (API_URL.startsWith('PASTE')) { loginMsg('ยังไม่ได้ตั้งค่า API_URL ในไฟล์ index.html'); }
+else if (S.token) start();
+</script>
+</body>
+</html>
